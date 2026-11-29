@@ -4,8 +4,8 @@ from db.models import Movie
 
 
 def get_movies(
-        genres_ids: int | None = None,
-        actors_ids: int | None = None
+        genres_ids: list[int] | None = None,
+        actors_ids: list[int] | None = None
 ) -> QuerySet[Movie]:
     if not genres_ids and not actors_ids:
         return Movie.objects.all()
@@ -25,7 +25,7 @@ def get_movies(
     return Movie.objects.none()
 
 
-def get_movie_by_id(movie_id: int) -> str:
+def get_movie_by_id(movie_id: int) -> Movie:
     return Movie.objects.get(id=movie_id)
 
 
