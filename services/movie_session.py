@@ -1,6 +1,6 @@
 from django.db.models import QuerySet
 
-from datetime import datetime
+from datetime import datetime, date
 
 from db.models import MovieSession
 
@@ -21,8 +21,8 @@ def create_movie_session(
 
 
 def get_movies_sessions(
-        session_date: datetime = None
-) -> QuerySet[MovieSession] | MovieSession:
+        session_date: date = None
+) -> QuerySet[MovieSession]:
 
     queryset = MovieSession.objects.all()
 
