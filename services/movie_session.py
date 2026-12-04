@@ -3,7 +3,7 @@ from django.db.models import QuerySet
 from db.models import MovieSession
 
 
-def create_movie_session(movie_show_time: datatime | str,
+def create_movie_session(movie_show_time: datetime | str,
                          movie_id: int,
                          cinema_hall_id: int) -> MovieSession:
     movie_show = MovieSession.objects.create(

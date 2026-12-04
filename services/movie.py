@@ -9,7 +9,7 @@ def get_movies(
 ) -> QuerySet[Movie]:
     movie = Movie.objects.all()
 
-    if genres_ids and actors_ids is not None:
+    if genres_ids is not None and actors_ids is not None:
         result = movie.filter(genres__id__in=genres_ids,
                               actors__id__in=actors_ids)
         return result
