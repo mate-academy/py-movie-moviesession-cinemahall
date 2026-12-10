@@ -3,13 +3,13 @@ from db.models import Movie
 
 
 def get_movies(
-        genres_ids: list[int] | None = None,
-        actors_ids: list[int] | None = None
+    genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None
 ) -> QuerySet[Movie]:
     movies = Movie.objects.all()
-    if genres_ids:
+    if genres_ids is not None:
         movies = movies.filter(genres__id__in=genres_ids)
-    if actors_ids:
+    if actors_ids is not None:
         movies = movies.filter(actors__id__in=actors_ids)
     return movies
 
