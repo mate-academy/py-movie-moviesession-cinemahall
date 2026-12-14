@@ -1,7 +1,15 @@
+from datetime import date, datetime
+
+from django.db.models import QuerySet
+
 from db.models import MovieSession
 
 
-def create_movie_session(show_time, movie_id, cinema_hall_id):
+def create_movie_session(
+    show_time: datetime,
+    movie_id: int,
+    cinema_hall_id: int,
+) -> MovieSession:
     return MovieSession.objects.create(
         show_time=show_time,
         movie_id=movie_id,
@@ -9,7 +17,9 @@ def create_movie_session(show_time, movie_id, cinema_hall_id):
     )
 
 
-def get_movie_sessions(session_date=None):
+def get_movie_sessions(
+    session_date: date | None = None,
+) -> QuerySet[MovieSession]:
     sessions = MovieSession.objects.all()
 
     if session_date:
@@ -18,16 +28,16 @@ def get_movie_sessions(session_date=None):
     return sessions
 
 
-def get_movie_session(session_id):
+def get_movie_session(session_id: int) -> MovieSession:
     return MovieSession.objects.get(id=session_id)
 
 
 def update_movie_session(
-    session_id,
-    show_time=None,
-    movie_id=None,
-    cinema_hall_id=None,
-):
+    session_id: int,
+    show_time: datetime | None = None,
+    movie_id: int | None = None,
+    cinema_hall_id: int | None = None,
+) -> MovieSession:
     session = MovieSession.objects.get(id=session_id)
 
     if show_time is not None:
@@ -44,6 +54,6 @@ def update_movie_session(
     return session
 
 
-def delete_movie_session(session_id):
+def delete_movie_session(session_id: int) -> None:
     session = MovieSession.objects.get(id=session_id)
     session.delete()
