@@ -1,7 +1,12 @@
+from django.db.models import QuerySet
+
 from db.models import Movie
 
 
-def get_movies(genres_ids=None, actors_ids=None):
+def get_movies(
+    genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
+) -> QuerySet[Movie]:
     movies = Movie.objects.all()
 
     if genres_ids:
@@ -13,11 +18,16 @@ def get_movies(genres_ids=None, actors_ids=None):
     return movies.distinct()
 
 
-def get_movie(movie_id):
+def get_movie(movie_id: int) -> Movie:
     return Movie.objects.get(id=movie_id)
 
 
-def create_movie(title, description, actors_ids, genres_ids):
+def create_movie(
+    title: str,
+    description: str,
+    actors_ids: list[int],
+    genres_ids: list[int],
+) -> Movie:
     movie = Movie.objects.create(
         title=title,
         description=description,
