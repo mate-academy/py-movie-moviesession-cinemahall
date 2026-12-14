@@ -18,22 +18,25 @@ def get_movies(
     return movies.distinct()
 
 
-def get_movie(movie_id: int) -> Movie:
+def get_movie_by_id(movie_id: int) -> Movie:
     return Movie.objects.get(id=movie_id)
 
 
 def create_movie(
-    title: str,
-    description: str,
-    actors_ids: list[int],
-    genres_ids: list[int],
+    movie_title: str,
+    movie_description: str,
+    genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
 ) -> Movie:
     movie = Movie.objects.create(
-        title=title,
-        description=description,
+        title=movie_title,
+        description=movie_description,
     )
 
-    movie.actors.set(actors_ids)
-    movie.genres.set(genres_ids)
+    if genres_ids is not None:
+        movie.genres.set(genres_ids)
+
+    if actors_ids is not None:
+        movie.actors.set(actors_ids)
 
     return movie
