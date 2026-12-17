@@ -38,3 +38,11 @@ class CinemaHall(models.Model):
     def capacity(self) -> int:
         return self.rows * self.seats_in_row
 
+
+class MovieSession(models.Model):
+    show_time = models.DateTimeField()
+    cinema_hall = models.ForeignKey(CinemaHall, related_name="movie_sessions")
+    movie = models.ForeignKey(Movie, related_name="movie_sessions")
+
+    def __str__(self) -> str:
+        return f"""{self.movie.title} {self.show_time}"""
