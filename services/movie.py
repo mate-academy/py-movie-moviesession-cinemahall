@@ -4,8 +4,8 @@ from db.models import Movie
 
 
 def get_movies(
-    actors_ids: list[int] | None = None,
     genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
 ) -> QuerySet:
     movies = Movie.objects.all()
 
@@ -16,15 +16,15 @@ def get_movies(
     return movies.distinct()
 
 
-def get_movie_by_id(movie_id: int) -> Movie | None:
-    return Movie.objects.filter(id=movie_id).first()
+def get_movie_by_id(movie_id: int) -> Movie:
+    return Movie.objects.get(id=movie_id)
 
 
 def create_movie(
     movie_title: str,
     movie_description: str,
-    actors_ids: list[int] | None = None,
     genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
 ) -> None:
     movie = Movie.objects.create(
         title=movie_title,
