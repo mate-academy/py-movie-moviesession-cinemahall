@@ -1,5 +1,19 @@
-def create_movie_session():
-    pass
+from datetime import datetime
+from django.db.models import QuerySet
+
+from db.models import MovieSession, CinemaHall
+from services.movie import get_movie_by_id
+
+
+def create_movie_session(
+    movie_show_time: datetime, movie_id: int, cinema_hall_id: int
+) -> MovieSession:
+    movie = get_movie_by_id(movie_id)
+    cinema_hall = CinemaHall.objects.get(id=cinema_hall_id)
+
+    return MovieSession.objects.create(
+        show_time=movie_show_time, movie=movie, cinema_hall=cinema_hall
+    )
 
 
 def get_movies_sessions():
