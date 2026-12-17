@@ -23,7 +23,7 @@ def get_movies_sessions(session_date: str = None) -> QuerySet[MovieSession]:
 
 
 def get_movie_session_by_id(movie_session_id: id) -> MovieSession:
-    return MovieSession.objects.get(id = movie_session_id)
+    return MovieSession.objects.get(id=movie_session_id)
 
 
 def update_movie_session(
@@ -39,7 +39,7 @@ def update_movie_session(
         movie_session.movie = get_movie_by_id(movie_id)
     if cinema_hall_id:
         movie_session.cinema_hall = CinemaHall.objects.get(id=cinema_hall_id)
-    movie_session.save()   
+    movie_session.save()
 
 
 def delete_movie_session_by_id(session_id: int) -> None:
