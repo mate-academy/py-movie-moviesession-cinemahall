@@ -3,12 +3,13 @@ from django.db.models import QuerySet
 from db.models import Movie
 
 
-def get_movies(genres_ids: list[int] = None, actors_ids: list[int] = None) -> QuerySet["Movie"]:
+def get_movies(genres_ids: list[int] = None, actors_ids: list[int] = None) -> QuerySet[Movie]:
     movies = None
     if genres_ids is None:
         movies = Movie.objects.all()
     else:
-        movies = Movie.objects.filter(genres__id__in=genres_ids)
+        # !!IMPORTANT -> check id by id in movie.genres if it is in genres_ids
+        movies = Movie.objects.filter(genres__id__in=genres_ids) 
     
     if actors_ids is not None:
         return movies.filter(actors__id__in=actors_ids)
@@ -36,5 +37,3 @@ def create_movie(
         movie.actors.set(actors_ids)
 
     return movie
-
-    
