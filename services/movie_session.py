@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime
 
 from django.db.models import QuerySet
 
@@ -6,7 +6,7 @@ from db.models import MovieSession
 
 
 def create_movie_session(
-        movie_show_time: date,
+        movie_show_time: datetime,
         movie_id: int,
         cinema_hall_id: int) -> None:
     MovieSession.objects.create(
@@ -15,7 +15,7 @@ def create_movie_session(
         cinema_hall_id=cinema_hall_id)
 
 
-def get_movies_sessions(session_date: date = None) -> QuerySet:
+def get_movies_sessions(session_date: str | None = None) -> QuerySet:
     queryset = MovieSession.objects.all()
     if session_date:
         queryset = MovieSession.objects.filter(show_time__date=session_date)
@@ -28,7 +28,7 @@ def get_movie_session_by_id(movie_session_id: int) -> MovieSession:
 
 def update_movie_session(
         session_id: int,
-        show_time: date = None,
+        show_time: datetime = None,
         movie_id: int = None,
         cinema_hall_id: int = None) -> None:
     movie_session = get_movie_session_by_id(session_id)
