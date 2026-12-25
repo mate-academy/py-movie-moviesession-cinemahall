@@ -20,7 +20,7 @@ def create_movie_session(
 
 def get_movies_sessions(
         session_date: str | None = None
-) -> MovieSession | QuerySet:
+) -> QuerySet[MovieSession]:
 
     if session_date:
         date_to_find = datetime.strptime(session_date, "%Y-%m-%d").date()
